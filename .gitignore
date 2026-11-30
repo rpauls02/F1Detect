@@ -175,3 +175,5 @@ cython_debug/
 yolo11m.pt
 yolo11n.pt
 /results
+/results_
+/walkthrough

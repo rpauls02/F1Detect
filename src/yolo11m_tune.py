@@ -4,10 +4,10 @@ import torch
 from ultralytics import YOLO
 
 # Paths
-BASE_DIR = 'P:\\GitHub\\F1-Car-Detection\\'
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # project root
 
-DATASET_DIR = os.path.join(BASE_DIR, 'dataset\\')
-SRC_DIR = os.path.join(BASE_DIR, 'src\\')
+DATASET_DIR = os.path.join(BASE_DIR, 'dataset')
+SRC_DIR = os.path.join(BASE_DIR, 'src')
 
 DATA_YAML = os.path.join(DATASET_DIR, 'data.yaml')
 HYP_YAML = os.path.join(SRC_DIR, 'hyp.yaml')
@@ -36,14 +36,14 @@ def main():
     torch.set_num_threads(6)
 
     # Load model
-    model = YOLO("yolo11m.pt")
+    model = YOLO(os.path.join(BASE_DIR, "yolo11m.pt"))
 
     # Run tuning
     model.tune(
         device="cuda:0",
         data=DATA_YAML,
         space=hyp_space,
-        project="runs/tuning/iter10", # iter10, iter25, iter50, iter100
+        project=os.path.join(BASE_DIR, "runs", "tuning", "iter10"), # iter10, iter25, iter50, iter100
         name="tune",
         verbose=True,
         val=True,

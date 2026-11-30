@@ -1,26 +1,26 @@
 To test extract_frames.py
-    1) Adjust BASE_DIR to local absolute project path
+    1) No path setup needed: scripts locate the project root automatically
 
     2) Delete "dataset/test/synthetic/image" directory to remove existing synthetic test image data
     
     3) In Command Prompt, navigate to project root and run 'python src/extract_frames.py'
 
 To test extract_clips.py
-    1) Adjust BASE_DIR to local absolute project path
+    1) No path setup needed: scripts locate the project root automatically
 
     2) Delete "dataset/test/synthetic/video" directory to remove existing synthetic test video data
     
     3) In Command Prompt, navigate to project root and run 'python src/extract_clips.py'
 
 To get baseline experiment results, do the following in yolo11m_train.py
-    1) Adjust BASE_DIR to local absolute project path
+    1) No path setup needed: scripts locate the project root automatically
 
     2) In Command Prompt, navigate to project root and run 'python src/yolo11m_train.py'
 
     3) View results in "runs/baseline" directory
 
 To get results for tuning experiments, do the following in yolo11m_tune.py
-    1) Adjust BASE_DIR to local absolute project path
+    1) No path setup needed: scripts locate the project root automatically
 
     2) Enter corresponding values into 'project' and 'iteration' for desired experiment
         e.g. for ten-iteration experiment:
@@ -37,7 +37,7 @@ To get results for tuning experiments, do the following in yolo11m_tune.py
         e.g. for ten-iteration experiment, view results in "runs/tuning/iter10"
 
 To get training results for tuning experiments, do the following in yolo11m_train.py after getting baseline result
-    1) Adjust BASE_DIR to local absolute project path
+    1) No path setup needed: scripts locate the project root automatically
 
     2) Replace the pretained model "yolo11m.pt" on line 30 with 'model_path'
 

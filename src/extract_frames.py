@@ -12,11 +12,11 @@ collection of frames and clips is much more convenient, and can be cropped to re
 interfering with racing footage useful for testing model
 '''
 
-BASE_DIR = 'P:\\GitHub\\F1-Car-Detection\\'
-TEST_VID_DIR = os.path.join(BASE_DIR, 'raw\\', 'synthetic\\', 'test\\')
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # project root
+TEST_VID_DIR = os.path.join(BASE_DIR, 'raw', 'synthetic', 'test')
 
-DATASET_DIR = os.path.join(BASE_DIR, 'dataset\\')
-TEST_IMG_DIR = os.path.join(DATASET_DIR, 'test\\', 'synthetic\\', 'image\\')
+DATASET_DIR = os.path.join(BASE_DIR, 'dataset')
+TEST_IMG_DIR = os.path.join(DATASET_DIR, 'test', 'synthetic', 'image')
 
 def extract_frames(video_file, output_folder, num_frames=50):
     if not os.path.exists(output_folder):

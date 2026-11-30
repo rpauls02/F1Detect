@@ -4,30 +4,30 @@ import time
 from ultralytics import YOLO
 
 # Paths
-BASE_DIR = 'P:\\GitHub\\F1-Car-Detection\\'
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # project root
 
-DATASET_DIR = os.path.join(BASE_DIR, 'dataset\\')
+DATASET_DIR = os.path.join(BASE_DIR, 'dataset')
 DATA_YAML = os.path.join(DATASET_DIR, 'data.yaml')
 
-RUNS_DIR = os.path.join(BASE_DIR, 'runs\\')
-TUNE_RUNS = os.path.join(RUNS_DIR, 'tuning\\')
+RUNS_DIR = os.path.join(BASE_DIR, 'runs')
+TUNE_RUNS = os.path.join(RUNS_DIR, 'tuning')
 
 # Load best models from each run
-#model_path = os.path.join(TUNE_RUNS, 'iter10\\', 'tune\\', 'weights\\', 'best.pt')
-#BEST_HYP = os.path.join(TUNE_RUNS, 'iter10\\', 'tune\\', 'best_hyperparameters.yaml')
+#model_path = os.path.join(TUNE_RUNS, 'iter10', 'tune', 'weights', 'best.pt')
+#BEST_HYP = os.path.join(TUNE_RUNS, 'iter10', 'tune', 'best_hyperparameters.yaml')
 
-#model_path = os.path.join(TUNE_RUNS, 'iter25\\', 'tune\\', 'weights\\', 'best.pt')
-#BEST_HYP = os.path.join(TUNE_RUNS, 'iter25\\', 'tune\\', 'best_hyperparameters.yaml')
+#model_path = os.path.join(TUNE_RUNS, 'iter25', 'tune', 'weights', 'best.pt')
+#BEST_HYP = os.path.join(TUNE_RUNS, 'iter25', 'tune', 'best_hyperparameters.yaml')
 
-#model_path = os.path.join(TUNE_RUNS, 'iter50\\', 'tune\\', 'weights\\', 'best.pt')
-#BEST_HYP = os.path.join(TUNE_RUNS, 'iter50\\', 'tune\\', 'best_hyperparameters.yaml')
+#model_path = os.path.join(TUNE_RUNS, 'iter50', 'tune', 'weights', 'best.pt')
+#BEST_HYP = os.path.join(TUNE_RUNS, 'iter50', 'tune', 'best_hyperparameters.yaml')
 
-#model_path = os.path.join(TUNE_RUNS, 'iter100\\', 'tune\\', 'weights\\', 'best.pt')
-#BEST_HYP = os.path.join(TUNE_RUNS, 'iter100\\', 'tune\\', 'best_hyperparameters.yaml')
+#model_path = os.path.join(TUNE_RUNS, 'iter100', 'tune', 'weights', 'best.pt')
+#BEST_HYP = os.path.join(TUNE_RUNS, 'iter100', 'tune', 'best_hyperparameters.yaml')
 
 def main():    
     # Load model for baseline
-    model = YOLO("yolo11m.pt")
+    model = YOLO(os.path.join(BASE_DIR, "yolo11m.pt"))
 
     # Limit system memory usage
     torch.set_num_threads(6)
@@ -40,7 +40,7 @@ def main():
         device="cuda:0",
         data=DATA_YAML,
         #cfg=BEST_HYP,
-        project="runs/baseline", # baseline, iter10, iter25, iter50, iter100
+        project=os.path.join(BASE_DIR, "runs", "baseline"), # baseline, iter10, iter25, iter50, iter100
         verbose=True,
         val=True,
         plots=True,

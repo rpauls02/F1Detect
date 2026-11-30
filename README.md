@@ -42,7 +42,7 @@ F1Detect/
 
 See `instructions.txt` for full step-by-step commands. In short:
 
-1. Set `BASE_DIR` to your local project path in the relevant script.
+1. No path setup needed: scripts resolve paths relative to the project root.
 2. Run frame/clip extraction scripts to (re)generate synthetic test data.
 3. Run `yolo11m_train.py` for baseline training, or `yolo11m_tune.py` for hyperparameter search.
 4. Run `test_functions.py` to evaluate against real and synthetic test sets.
