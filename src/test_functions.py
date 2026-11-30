@@ -7,7 +7,7 @@ from ultralytics import YOLO
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # project root
 RUNS_DIR = os.path.join(BASE_DIR, 'runs')
 DATASET_DIR = os.path.join(BASE_DIR, 'dataset', 'test')
-RESULTS_DIR = os.path.join(BASE_DIR, 'results_')
+RESULTS_DIR = os.path.join(BASE_DIR, 'results')
 
 TRAIN_RUNS = os.path.join(RUNS_DIR, 'training')
 DATA_YAML = os.path.join(BASE_DIR, 'dataset', 'data.yaml')
@@ -230,7 +230,7 @@ def main():
             video_path = os.path.join(SYN_TEST_CLIPS_DIR, filename)
             print(f"Video: {filename}")
             run_inference_on_video(model, video_path, SYN_CLIPS_RESULTS_DIR)
-    
+
 
 if __name__ == "__main__":
     main()
